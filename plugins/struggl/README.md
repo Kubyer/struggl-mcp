@@ -1,53 +1,44 @@
-# STRUGGL — Zero-LLM-Math Hybrid Athletic Coach
+# STRUGGL — Sports Science & Hybrid Training Coach
 
-**Deterministic sports-science calculators and OAuth 2.1 hybrid-athlete training ledger for Claude Code, Cowork, and Claude apps.**
+**Deterministic strength, running, and Hyrox calculators plus OAuth 2.1 workout ledger sync for Claude Code, Cowork, and Claude apps.**
 
-Large Language Models excel at coaching empathy, habit framing, and schedule negotiation — and systematically hallucinate exercise-physiology arithmetic. Applying 1RM percentages to added belt load on weighted pull-ups while forgetting athlete bodyweight overshoots prescribed weights by 4 to 8 kg; defaulting to `220 - Age` instead of Karvonen Heart Rate Reserve under-prescribes Zone 2 aerobic training by 15 to 20 bpm; ignoring compound synergist sets masks chronic elbow and shoulder volume overload.
-
-The **STRUGGL** plugin pairs deterministic sports-science tools hosted on the STRUGGL MCP Connector (`https://struggl.singandclap.com/v1/connector/mcp`) with two specialized coaching skills and two review agents so Claude never guesses physiological math in raw prose.
+Language models excel at coaching dialogue and schedule adaptation, while free-text physiology math frequently drifts (omitting athlete bodyweight on weighted pull-ups, using `220 - Age` instead of Heart Rate Reserve, or missing compound synergist set fatigue). **STRUGGL** pairs 13 deterministic MCP tools at `https://struggl.singandclap.com/v1/connector/mcp` with coaching skills and review subagents.
 
 ---
 
-## What You Get
+## Included Components
 
 ### 1. Remote MCP Connector (`https://struggl.singandclap.com/v1/connector/mcp`)
-Connects over HTTPS with **OAuth 2.1 + PKCE Dynamic Client Registration** and renders interactive **MCP Apps UI cards** (`ui://struggl/coach-card.html`) directly inside Claude conversations:
+Connects over HTTPS with **OAuth 2.1 + PKCE** and renders interactive **MCP Apps UI cards** (`ui://struggl/coach-card.html`):
 
-| Tool | Access | What It Computes / Syncs | Literature & Model Basis |
-|---|---|---|---|
-| `hyrox_pace` | Read-only | Compromised Hyrox pace band, `8x1 km` run total, finish estimate & Riegel 10K / Half / Marathon | 200k-finisher speed-tier curve + Riegel (1981) |
-| `hyrox_splits` | Read-only | Exact Lap 1–8 `1 km` splits (`0.94x`–`1.03x`), Pro/Doubles offsets & Lap 1 overpacing blow-up cost | 200k-finisher decay (`DOI: 10.3389/fphys.2025.1519240`) |
-| `hyrox_autopsy` | Read-only | Post-race or mock-sim diagnostic: per-lap fade vs. target + P25–P75 station bottleneck leaks | Empirical station variance benchmarks |
-| `strength_benchmark` | Read-only | Piecewise Wathan e1RM, sex/bodyweight/age score (`0–100`), tier & kg needed for next tier | Wathan (1994) / LeSuer et al. (1997) |
-| `plates_zone2` | Read-only | Target `reps @ RPE` working weight (with bodyweight system load on pull-up/dip), barbell plates & Zone 2 bpm | Zourdos (2016) RIR + Tanaka (2001) & Karvonen (1957) HRR |
-| `volume_audit` | Read-only | Weekly 17-muscle hypertrophy audit (`1.0x` prime / `0.5x` synergist, `RPE >= 6` hard-set filter) & junk volume | Schoenfeld (2017), Pelland (2024), Robinson (2024) |
-| `interference_tax` | Read-only | Weekly running + lifting conflict check (`<3h`/`3–6h` AMPK-mTOR, `36h` glycogen, `48h` hinge, Seiler `80/20`) | Wilson (2012), Robineau (2016), Schumann (2022), Seiler (2010) |
-| `get_profile` | Read-only | Athlete bodyweight, height, sex, primary modality, current training phase & race goals | Athlete training ledger |
-| `get_sessions` | Read-only | Completed and planned training sessions over `1–90` days or a specific `YYYY-MM-DD` date | Athlete training ledger |
-| `get_muscle_volume` | Read-only | Current-week effective hard sets across all 17 muscle groups against MEV / MAV / MRV landmarks | Athlete training ledger |
-| `log_workout` | Write | Persist one completed strength or endurance exercise with duplicate-write protection & e1RM PR detection | Athlete training ledger |
-| `plan_workout` | Write | Schedule one planned strength or endurance exercise onto the athlete's calendar (`YYYY-MM-DD`) | Athlete training ledger |
+| Tool | Access | Purpose |
+|---|---|---|
+| `hyrox_pace` | Read-only | Compromised Hyrox `1 km` run pace band, finish estimate, and Riegel 10K / Half / Marathon projections |
+| `hyrox_splits` | Read-only | Lap-by-lap `8 × 1 km` compromised Hyrox pacing plan by division and early-overpacing cost |
+| `hyrox_autopsy` | Read-only | Post-race or simulation split and station bottleneck diagnosis |
+| `strength_benchmark` | Read-only | Estimated 1RM (Wathan), relative strength score (`0–100`), tier, and kg to next tier |
+| `plates_zone2` | Read-only | Target `reps @ RPE` working weight (with bodyweight on pull-ups/dips), barbell plates, and Karvonen Zone 2 HR |
+| `volume_audit` | Read-only | Weekly 17-muscle hypertrophy audit (direct + synergist hard sets vs. MEV / MAV / MRV) |
+| `interference_tax` | Read-only | Weekly strength + endurance schedule check for cross-modal recovery conflicts |
+| `get_coaching_brief` | Read-only | Unified athlete readiness snapshot: biometrics, race goals, workload trends, 17-muscle volume, and recent sessions |
+| `get_profile` | Read-only | Athlete biometrics, current training phase, target race dates, and active movement constraints |
+| `get_sessions` | Read-only | Completed and planned workouts over `1–90` days or a single `YYYY-MM-DD` date |
+| `get_muscle_volume` | Read-only | Current-week effective hard sets across all 17 muscle groups from the athlete's saved log |
+| `log_workout` | Write | Append completed strength, endurance, or mobility exercises to the athlete's training log |
+| `plan_workout` | Write | Schedule or update upcoming workouts on the athlete's training calendar |
 
-### 2. Skills (`skills/`)
-- **`struggl-coach`:** Hybrid-athlete coaching workflow teaching Claude to inspect 14-day fatigue and 17-muscle weekly MEV/MAV/MRV balance before prescribing workouts, respect 48h heavy-hinge and 6h AMPK-mTOR windows, and confirm every workout write.
-- **`fitness-agent-primitives`:** Reference guide for developers building fitness, running, Hyrox, or wearable AI software, explaining how to separate deterministic exercise physiology from longitudinal 30-day workload state.
-
-### 3. Agents (`agents/`)
-- **`struggl-hybrid-coach`:** Specialist subagent for weekly strength, running, and Hyrox session planning, race-split modeling, and post-session logging.
-- **`fitness-math-auditor`:** Code and prompt reviewer that flags `220 - Age` heart-rate bugs, missing weighted-calisthenics bodyweight loads, unfiltered warm-up set counting, and rolling boxcar ACWR spikes.
+### 2. Skills (`skills/`) & Agents (`agents/`)
+- **`struggl-coach` & `struggl-hybrid-coach`:** Workflow and subagent for readiness checks, race-split modeling, weekly hybrid programming, and confirmed workout logging.
+- **`fitness-agent-primitives` & `fitness-math-auditor`:** Developer reference guide and code/prompt auditor for catching common exercise-physiology math bugs.
 
 ---
 
-## Authentication, Data Handling & Privacy
+## Authentication, Privacy & Support
 
-- **Declared Server Only:** All MCP tool calls go exclusively to `https://struggl.singandclap.com/v1/connector/mcp` over TLS (`HTTPS`). No skills, agents, or hooks send data to any third-party endpoint or read credentials from your local environment.
-- **OAuth 2.1 + PKCE:** When you connect STRUGGL in Claude, browser sign-in uses OAuth 2.1 Dynamic Client Registration (`read` and `write` scopes) on [https://struggl.singandclap.com/connect](https://struggl.singandclap.com/connect). You can revoke access at any time from your STRUGGL account settings.
-- **Data Sent & Stored:** Calculator tools (`hyrox_pace`, `hyrox_splits`, `hyrox_autopsy`, `strength_benchmark`, `plates_zone2`, `volume_audit`, `interference_tax`) process only the numerical exercise parameters passed in the tool call. Ledger tools read your athlete profile, race goals, and workout sessions, and write completed or planned workouts only when you ask Claude to log or schedule them. Raw Apple HealthKit and Android Health Connect sensor records are never exposed through external connectors.
-- **Links & Support:**
-  - **Privacy Policy:** [https://struggl.singandclap.com/privacy](https://struggl.singandclap.com/privacy)
-  - **Terms of Service:** [https://struggl.singandclap.com/terms](https://struggl.singandclap.com/terms)
-  - **API & Connector Documentation:** [https://struggl.singandclap.com/v1/connector/docs](https://struggl.singandclap.com/v1/connector/docs)
-  - **Account & Support:** [https://struggl.singandclap.com/connect](https://struggl.singandclap.com/connect) (`taha@tbaziz.com`)
+- **Declared Endpoint Only:** Tool calls connect exclusively to `https://struggl.singandclap.com/v1/connector/mcp` over HTTPS. No local credentials or unrelated files are read.
+- **OAuth 2.1 + PKCE:** Browser sign-in supports `read` and `write` scopes (including read-only mode) and can be revoked anytime at [https://struggl.singandclap.com/connect](https://struggl.singandclap.com/connect).
+- **Data Scope:** The 7 calculators process only the numerical inputs in the call. Ledger tools access your STRUGGL profile and workout log, and write entries only when explicitly requested. Raw Apple HealthKit and Android Health Connect sensor records are never exposed via MCP.
+- **Links:** [Privacy Policy](https://struggl.singandclap.com/privacy) · [Terms of Service](https://struggl.singandclap.com/terms) · [Connector Docs](https://struggl.singandclap.com/v1/connector/docs) · [Support](https://struggl.singandclap.com/connect) (`taha@tbaziz.com`)
 
 ## License
 

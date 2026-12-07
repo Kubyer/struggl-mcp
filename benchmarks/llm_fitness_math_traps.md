@@ -49,7 +49,7 @@ Each payload below is a standard JSON-RPC 2.0 `tools/call` body (`Content-Type: 
 ```
 
 ### Trap 3 — Speed-Tier Hyrox Compromised Pacing (`hyrox_splits`)
-- **Literature:** Frontiers in Physiology Hyrox determinants (`DOI: 10.3389/fphys.2025.1519240`) + STRUGGL 200,000-finisher piecewise decay curve (`0.94x` Lap 1 start multiplier to `1.03x` Lap 5 post-Burpee Broad Jump peak).
+- **Literature:** Frontiers in Physiology Hyrox determinants (`DOI: 10.3389/fphys.2025.1519240`) + empirical multi-station compromised pacing calibration.
 
 ```json
 {
@@ -108,4 +108,3 @@ Each payload below is a standard JSON-RPC 2.0 `tools/call` body (`Content-Type: 
     }
   }
 }
-```
