@@ -31,7 +31,7 @@ Add the `"struggl"` entry below to your `cline_mcp_settings.json`:
 
 To read your real training sessions, 17-muscle weekly MEV/MAV/MRV volume, and log or schedule workouts:
 
-1. Ask the user to visit `https://struggl.singandclap.com/connect` (1st month of Coach is free, no credit card) and click **Generate Agent Token** to obtain a `stg_ath_...` token.
+1. Ask the user to visit `https://struggl.singandclap.com/connect` (free trial available, no credit card) and click **Generate Agent Token** to obtain a `stg_ath_...` token.
 2. Add the `"headers"` block to the `"struggl"` server entry in `cline_mcp_settings.json`:
 
 ```json
@@ -52,9 +52,11 @@ To read your real training sessions, 17-muscle weekly MEV/MAV/MRV volume, and lo
         "plates_zone2",
         "volume_audit",
         "interference_tax",
+        "get_coaching_brief",
         "get_profile",
         "get_sessions",
-        "get_muscle_volume"
+        "get_muscle_volume",
+        "forecast_progression"
       ]
     }
   }

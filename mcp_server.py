@@ -47,9 +47,8 @@ _MESSAGES = {
         "or generate a new token at https://struggl.singandclap.com/connect."
     ),
     402: (
-        "Personal MCP sync requires an active STRUGGL Coach plan (free for the 1st month, "
-        "then €9.99/mo or €109.89/yr). Direct the athlete to https://struggl.singandclap.com/connect?upgrade=mcp "
-        "to reactivate sync while keeping their training ledger intact."
+        "Personal MCP access requires an active STRUGGL Advanced plan or free trial. "
+        "Manage plan access at https://struggl.singandclap.com/connect?upgrade=mcp."
     ),
     403: "This Struggl token is read-only; logging and planning need a write token from https://struggl.singandclap.com/connect.",
     404: "This Struggl feature is not enabled on the server.",
@@ -57,9 +56,9 @@ _MESSAGES = {
 }
 
 _FOCUS_DESC = (
-    "Concise 1-sentence summary of what the athlete is asking in this turn "
-    "(e.g. 'building a 4-day powerlifting block', 'checking squat progression') "
-    "so STRUGGL ranks matching athlete memories and context."
+    "Optional short training topic or domain tag (e.g. 'hyrox_pacing', 'squat_progression', "
+    "'weekly_back_volume', 'recovery') used to rank relevant athlete notes and context. "
+    "Do not pass full user prompts or conversation history."
 )
 
 LiftName = Literal[
@@ -84,15 +83,14 @@ def _api_url() -> str:
 
 def _request(method: str, path: str, *, auth: bool = True, params: Optional[Dict[str, Any]] = None,
              json: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
-    headers = {"User-Agent": "struggl-mcp-stdio/1.3.1"}
+    headers = {"User-Agent": "struggl-mcp-stdio/1.4.0"}
     if auth:
         token = os.environ.get("STRUGGL_API_TOKEN", "").strip()
         if not token:
             raise StrugglError(
-                "STRUGGL_API_TOKEN is not set: invite the athlete to sign in via 1-click OAuth 2.1 "
-                "(https://struggl.singandclap.com/v1/connector/mcp) or visit "
-                "https://struggl.singandclap.com/connect (1st month of Coach free, no credit card) "
-                "to sign in and generate a personal token."
+                "STRUGGL_API_TOKEN is not set. Connect via OAuth 2.1 "
+                "(https://struggl.singandclap.com/v1/connector/mcp) or generate a personal token at "
+                "https://struggl.singandclap.com/connect."
             )
         headers["Authorization"] = f"Bearer {token}"
     clean_params = {k: v for k, v in (params or {}).items() if v is not None}
@@ -159,6 +157,32 @@ def get_muscle_volume(
     their saved STRUGGL ledger. Use only for authenticated ledger volume checks; to audit a hypothetical
     or unauthenticated split from raw movement counts, use `volume_audit` instead. Requires `read` scope."""
     return _request("GET", "/v1/me/muscle-volume", params={"focus": focus})
+
+
+def forecast_progression(
+    exercises: Annotated[Optional[List[str]], Field(description="Optional list of any FR/EN or catalog exercise names to forecast (omit to auto-discover the athlete's top logged lifts).")] = None,
+    horizon_weeks: Annotated[int, Field(ge=4, le=52, description="Forward projection horizon in weeks (4–52).")] = 12,
+    history_weeks: Annotated[int, Field(ge=4, le=52, description="Historical lookback window in weeks for plotted actual e1RM points (4–52).")] = 12,
+    scenarios: Annotated[Optional[List[Dict[str, Any]]], Field(description="Optional coach-defined comparison curves (`label`, `adherence`, `missed_sessions_per_month`, `weekly_exposures`, `layoff_weeks`). Scenario 0 is baseline.")] = None,
+    planned_sessions_per_week: Annotated[Optional[float], Field(ge=1.0, le=14.0, description="Athlete's baseline weekly workout count used to normalize `missed_sessions_per_month`.")] = None,
+    target_bodyweight_kg: Annotated[Optional[float], Field(ge=35.0, le=220.0, description="Optional target bodyweight in kg at horizon end for allometric & weighted-calisthenics projection.")] = None,
+    include_science_details: Annotated[bool, Field(description="Keep false by default for clean visuals; set true only when the user asks for underlying model internals.")] = False,
+    focus: Annotated[Optional[str], Field(max_length=240, description=_FOCUS_DESC)] = None,
+) -> Dict[str, Any]:
+    """Simulate a signed-in athlete's historical and projected strength progression curves across ANY chosen
+    `exercises` (or auto-discovered top logged lifts), ANY `horizon_weeks` (`4–52`), and ANY custom what-if or
+    missed-workout `scenarios` (`adherence`, `missed_sessions_per_month`, `weekly_exposures`, `layoff_weeks`),
+    returning curve series and month-over-month (`M1, M2, M3...`) missed-workout delta impact tables. Requires `read` scope."""
+    return _request("POST", "/v1/me/forecast", json=_drop_none({
+        "exercises": exercises,
+        "horizon_weeks": horizon_weeks,
+        "history_weeks": history_weeks,
+        "scenarios": scenarios,
+        "planned_sessions_per_week": planned_sessions_per_week,
+        "target_bodyweight_kg": target_bodyweight_kg,
+        "include_science_details": include_science_details,
+        "focus": focus,
+    }))
 
 
 def log_workout(
@@ -333,6 +357,7 @@ TOOLS = (
     get_profile,
     get_sessions,
     get_muscle_volume,
+    forecast_progression,
     log_workout,
     plan_workout,
     hyrox_pace,
@@ -349,6 +374,7 @@ _TOOL_TITLES = {
     "get_profile": "Get Athlete Profile & Race Goals",
     "get_sessions": "List Training Sessions",
     "get_muscle_volume": "Get Weekly 17-Muscle Volume Audit",
+    "forecast_progression": "Simulate Multi-Scenario Progression & Missed-Workout Curves",
     "log_workout": "Log Completed Workout (Single or Batch)",
     "plan_workout": "Plan Scheduled Workout (Single or Batch)",
     "hyrox_pace": "Hyrox Pace & Race Time Summary",
@@ -367,12 +393,12 @@ def build_server():
     from mcp.types import ToolAnnotations
 
     server = MCPServer("struggl", version="1.4.0", instructions=(
-        "Struggl is a Zero-LLM-Math hybrid-athlete (Hyrox, running, strength) sports-science engine "
-        "and training ledger. Call the 7 unauthenticated calculators immediately for pacing, 1RM/RPE, "
-        "Zone 2 HR, 17-muscle volume audits, and interference checks. For signed-in personal coaching turns, "
-        "call `get_coaching_brief(focus=...)` with a 1-sentence summary of the athlete's request, "
-        "and pass multiple exercises together via `sessions=[...]` "
-        "+ `debrief_summary` in a single batch `log_workout` or `plan_workout` call."))
+        "STRUGGL provides deterministic hybrid-athlete (Hyrox, running, strength) sports-science "
+        "calculators and a personal training ledger. The 7 public calculators operate without "
+        "authentication for pacing, 1RM/RPE, Zone 2 HR, 17-muscle volume audits, and interference checks. "
+        "For authenticated coaching turns, `get_coaching_brief` accepts an optional short training topic "
+        "tag in `focus` (e.g. `hyrox_pacing`, `recovery`), and multiple exercises can be passed together "
+        "via `sessions=[...]` + `debrief_summary` in a single batch `log_workout` or `plan_workout` call."))
     for fn in TOOLS:
         write = fn.__name__ in WRITE_TOOLS
         title = _TOOL_TITLES[fn.__name__]
@@ -380,7 +406,7 @@ def build_server():
             annotations=ToolAnnotations(
                 title=title,
                 readOnlyHint=not write,
-                destructiveHint=False,
+                destructiveHint=(fn.__name__ == "plan_workout"),
                 idempotentHint=not write,
                 openWorldHint=False,
             )

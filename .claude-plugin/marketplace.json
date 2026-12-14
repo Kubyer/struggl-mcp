@@ -11,7 +11,7 @@
   "plugins": [
     {
       "name": "struggl",
-      "description": "13 deterministic sports-science & hybrid-athlete training tools (Hyrox splits, 1RM/RPE plates, Karvonen Zone 2 HR, 17-muscle MEV/MAV/MRV audit, concurrent interference tax, unified coaching brief, OAuth 2.1 batch workout ledger).",
+      "description": "14 deterministic sports-science & hybrid-athlete training tools (Hyrox splits, 1RM/RPE plates, Karvonen Zone 2 HR, 17-muscle MEV/MAV/MRV audit, concurrent interference tax, progression forecast, OAuth 2.1 workout ledger).",
       "author": {
         "name": "Sing And Clap SASU",
         "url": "https://struggl.singandclap.com"

@@ -50,7 +50,7 @@ When the user wants to inspect their real history, check current-week fatigue, o
 
 ## 3. Daily Hybrid Coaching Rules
 
-1. **Mandatory Step 1 (`get_coaching_brief`):** When authenticated, ALWAYS call `get_coaching_brief(days=14)` **first** on the opening coaching turn before prescribing, logging, or planning. It returns profile, active pain constraints, EWMA ACWR load, 17-muscle weekly MEV/MAV/MRV audit, measured Wathan e1RMs & sub-muscle balance, stored athlete equipment/preference notes, and recent sessions in a single call.
+1. **Mandatory Step 1 (`get_coaching_brief`):** When authenticated, ALWAYS call `get_coaching_brief(days=14, focus="...")` **first** on the opening coaching turn (passing a concise 1-sentence `focus` summary of what the athlete is asking) before prescribing, logging, or planning. It returns profile, active pain constraints, EWMA ACWR load, 17-muscle weekly MEV/MAV/MRV audit, measured Wathan e1RMs & sub-muscle balance, focus-ranked athlete equipment/preference memories, and recent sessions in a single call.
 2. **Batch Writes + App Feed Sync:**
    - Call `log_workout` **only** for exercises the athlete confirms they completed, passing the full workout together in **one batch call** (`sessions=[...]` + `session_title` + a concise `debrief_summary` so the athlete's STRUGGL app displays one consolidated workout card + coaching takeaways in their read-only connector feed).
    - Call `plan_workout` **only** when the athlete asks to schedule on their calendar, passing all planned exercises together in **one batch call** (`sessions=[...]` with `date="YYYY-MM-DD"`, `replace=True` when regenerating days, and `debrief_summary`).

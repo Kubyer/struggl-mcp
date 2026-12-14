@@ -2,7 +2,7 @@
 
 **Deterministic strength, running, and Hyrox calculators plus OAuth 2.1 workout ledger sync for Claude Code, Cowork, and Claude apps.**
 
-Language models excel at coaching dialogue and schedule adaptation, while free-text physiology math frequently drifts (omitting athlete bodyweight on weighted pull-ups, using `220 - Age` instead of Heart Rate Reserve, or missing compound synergist set fatigue). **STRUGGL** pairs 13 deterministic MCP tools at `https://struggl.singandclap.com/v1/connector/mcp` with coaching skills and review subagents.
+Language models excel at coaching dialogue and schedule adaptation, while free-text physiology math frequently drifts (omitting athlete bodyweight on weighted pull-ups, using `220 - Age` instead of Heart Rate Reserve, or missing compound synergist set fatigue). **STRUGGL** pairs 14 deterministic MCP tools at `https://struggl.singandclap.com/v1/connector/mcp` with coaching skills and review subagents.
 
 ---
 
@@ -24,6 +24,7 @@ Connects over HTTPS with **OAuth 2.1 + PKCE** and renders interactive **MCP Apps
 | `get_profile` | Read-only | Athlete biometrics, current training phase, target race dates, and active movement constraints |
 | `get_sessions` | Read-only | Completed and planned workouts over `1–90` days or a single `YYYY-MM-DD` date |
 | `get_muscle_volume` | Read-only | Current-week effective hard sets across all 17 muscle groups from the athlete's saved log |
+| `forecast_progression` | Read-only | Multi-scenario historical + projected strength curves and month-over-month missed-workout impact |
 | `log_workout` | Write | Append completed strength, endurance, or mobility exercises to the athlete's training log |
 | `plan_workout` | Write | Schedule or update upcoming workouts on the athlete's training calendar |
 

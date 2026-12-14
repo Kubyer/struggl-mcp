@@ -7,6 +7,6 @@ dependencies:
   tools:
     - type: "mcp"
       value: "struggl"
-      description: "STRUGGL Streamable HTTP MCP server (7 zero-auth calculators + 5 personal ledger tools)"
+      description: "STRUGGL Streamable HTTP MCP server (7 zero-auth calculators + 7 personal ledger tools)"
       transport: "streamable_http"
       url: "https://struggl.singandclap.com/mcp"

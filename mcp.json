@@ -1,0 +1,9 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "struggl": {
+      "type": "streamable-http",
+      "url": "https://struggl.singandclap.com/v1/connector/mcp"
+    }
+  }
+}

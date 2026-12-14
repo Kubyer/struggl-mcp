@@ -20,6 +20,8 @@
 <p align="center">
   <a href="https://www.claudeai.directory/launches/struggl"><img src="https://www.claudeai.directory/badge/struggl?theme=dark" alt="Listed on Claude AI Directory" height="36" /></a>
   &nbsp;
+  <a href="https://glama.ai/mcp/connectors/io.github.Kubyer/struggl"><img src="https://glama.ai/mcp/connectors/io.github.Kubyer/struggl/badges/score.svg" alt="Glama MCP Connector Score" height="36" /></a>
+  &nbsp;
   <a href="https://glama.ai/mcp/servers/Kubyer/struggl-mcp"><img src="https://glama.ai/mcp/servers/Kubyer/struggl-mcp/badges/score.svg" alt="Glama MCP Score" height="36" /></a>
   &nbsp;
   <a href="https://mcpservers.org/servers/kubyer/struggl-mcp"><img src="https://mcpservers.org/badge.svg" alt="Listed on mcpservers.org" height="24" /></a>
@@ -39,7 +41,7 @@ Read more in **[`docs/WHY_IT_WORKS.md`](docs/WHY_IT_WORKS.md)** and **[`benchmar
 
 ## Quick Start
 
-### Option A — Full OAuth 2.1 Connector (7 Calculators + 6 Personal Ledger Tools)
+### Option A — Full OAuth 2.1 Connector (7 Calculators + 7 Personal Ledger Tools)
 Paste `https://struggl.singandclap.com/v1/connector/mcp` into **Claude**, **ChatGPT**, **Meta Muse**, or **Mistral** Connectors, or run:
 ```bash
 claude mcp add --transport http struggl https://struggl.singandclap.com/v1/connector/mcp
@@ -56,7 +58,7 @@ Full setup snippets for **Google Antigravity, OpenAI Codex, Cursor, Grok, Hermes
 
 ---
 
-## Included Tools (13)
+## Included Tools (14)
 
 ### 7 Free Sports-Science Calculators (Read-Only, No Login)
 
@@ -70,7 +72,7 @@ Full setup snippets for **Google Antigravity, OpenAI Codex, Cursor, Grok, Hermes
 | `volume_audit` | Weekly 17-muscle hypertrophy audit (direct + synergist hard sets vs. MEV / MAV / MRV landmarks and junk volume) |
 | `interference_tax` | Weekly hybrid schedule check for strength-endurance recovery conflicts and intensity distribution |
 
-### 6 Personal Training Ledger Tools (OAuth 2.1 or Personal Token)
+### 7 Personal Training Ledger Tools (OAuth 2.1 or Personal Token)
 
 | Tool | Scope | What It Does |
 |---|---|---|
@@ -78,6 +80,7 @@ Full setup snippets for **Google Antigravity, OpenAI Codex, Cursor, Grok, Hermes
 | `get_profile` | `read` | Athlete biometrics, current training phase, target race dates, and active movement constraints |
 | `get_sessions` | `read` | Completed and planned workouts across a rolling `1–90` day window or a single calendar date |
 | `get_muscle_volume` | `read` | Current-week effective hard sets across all 17 muscle groups from your saved training log |
+| `forecast_progression` | `read` | Multi-scenario historical + projected strength curves and month-over-month missed-workout impact |
 | `log_workout` | `write` | Append one or a batch of completed strength, endurance, or mobility exercises to your training log |
 | `plan_workout` | `write` | Schedule or update upcoming workouts on your STRUGGL training calendar |
 

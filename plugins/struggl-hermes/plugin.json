@@ -1,0 +1,24 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "struggl",
+  "version": "1.4.0",
+  "description": "STRUGGL hybrid strength, running, and Hyrox training ledger with 17-muscle volume audits and 14 deterministic sports-science MCP tools.",
+  "author": {
+    "name": "Sing And Clap SASU",
+    "email": "taha@tbaziz.com",
+    "url": "https://struggl.singandclap.com"
+  },
+  "homepage": "https://struggl.singandclap.com/connect",
+  "repository": "https://github.com/Kubyer/struggl-mcp",
+  "license": "Apache-2.0",
+  "keywords": ["struggl", "fitness", "hyrox", "running", "strength", "coaching"],
+  "extensions": {
+    "com.nousresearch.hermes": {
+      "servers": {
+        "struggl": {
+          "trust": "untrusted"
+        }
+      }
+    }
+  }
+}

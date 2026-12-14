@@ -2,7 +2,7 @@
 
 STRUGGL exposes two Streamable HTTP MCP endpoints:
 
-- **OAuth 2.1 Full Connector (7 public calculators + 6 personal ledger tools + interactive MCP Apps UI cards):**
+- **OAuth 2.1 Full Connector (7 public calculators + 7 personal ledger tools + interactive MCP Apps UI cards):**
   `https://struggl.singandclap.com/v1/connector/mcp`
 - **Zero-Auth Public Endpoint (7 sports-science calculators, or headless `Bearer stg_ath_...` token auth):**
   `https://struggl.singandclap.com/mcp`
@@ -87,9 +87,12 @@ Add to `.cursor/mcp.json` (or install from the Cursor / Grok Plugin Marketplace)
 
 ## 5. Meta Muse, Mistral Studio / Le Chat & Lovable
 
-Add a custom remote MCP connector pointing to:
-- **With OAuth 2.1 Account Sync:** `https://struggl.singandclap.com/v1/connector/mcp`
-- **Zero-Auth Calculators Only:** `https://struggl.singandclap.com/mcp`
+- **Meta Muse (Conversational Custom Connector):** Ask Muse directly in chat:
+  > *"Create a custom MCP connector named STRUGGL pointing to `https://struggl.singandclap.com/v1/connector/mcp` with OAuth 2.1."*
+  Muse initiates the OAuth 2.1 + PKCE sign-in link automatically (zero manual client ID/secret setup). Muse Code CLI also supports `https://struggl.singandclap.com/v1/connector/mcp` directly.
+- **Mistral Le Chat / Studio & Lovable:** Add a custom remote MCP connector pointing to:
+  - **With OAuth 2.1 Account Sync:** `https://struggl.singandclap.com/v1/connector/mcp`
+  - **Zero-Auth Calculators Only:** `https://struggl.singandclap.com/mcp`
 
 ---
 

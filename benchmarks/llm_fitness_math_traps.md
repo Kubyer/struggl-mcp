@@ -108,3 +108,4 @@ Each payload below is a standard JSON-RPC 2.0 `tools/call` body (`Content-Type: 
     }
   }
 }
+```
