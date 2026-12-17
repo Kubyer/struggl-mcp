@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.Kubyer/struggl",
   "title": "STRUGGL Hybrid Coach",
-  "description": "Zero-LLM-Math sports science calculators (Hyrox, 1RM/RPE, Zone 2, MEV/MRV) & workout ledger.",
+  "description": "Zero-LLM-Math fitness coaching & workout tracking MCP: 7 calculators (Hyrox, ATHX) & OAuth ledger.",
   "version": "1.4.0",
   "websiteUrl": "https://struggl.singandclap.com/connect",
   "repository": {
@@ -16,7 +16,7 @@
       "headers": [
         {
           "name": "Authorization",
-          "description": "Optional for all 7 public science calculators; Bearer stg_ath_... token from https://struggl.singandclap.com/connect for personal ledger sync",
+          "description": "Optional for all 7 public science calculators; Bearer stg_ath_... personal token from https://struggl.singandclap.com/connect for personal ledger sync",
           "isRequired": false,
           "isSecret": true
         }
@@ -25,6 +25,30 @@
     {
       "type": "streamable-http",
       "url": "https://struggl.singandclap.com/v1/connector/mcp"
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "struggl-mcp",
+      "version": "1.4.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "STRUGGL_API_TOKEN",
+          "description": "Optional for all 7 public sports-science calculators; personal token (stg_ath_...) from https://struggl.singandclap.com/connect for personal workout ledger sync",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "STRUGGL_API_URL",
+          "description": "STRUGGL API base URL",
+          "isRequired": false,
+          "default": "https://struggl.singandclap.com"
+        }
+      ]
     }
   ]
 }

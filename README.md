@@ -5,16 +5,17 @@
 <h1 align="center">STRUGGL MCP — Sports Science &amp; Hybrid Training Ledger</h1>
 
 <p align="center">
-  Deterministic strength, running, and Hyrox calculators — plus optional OAuth 2.1 sync with your personal STRUGGL workout log.<br/>
+  Zero-LLM-Math fitness coaching and workout tracking MCP server: deterministic strength, running, Hyrox &amp; ATHX calculators — plus OAuth 2.1 sync with your personal STRUGGL training log.<br/>
   Works across Claude, ChatGPT, Google Antigravity, Codex, Cursor, Grok, Meta Muse, and Hermes Agent.
 </p>
 
 <p align="center">
   <a href="https://struggl.singandclap.com/connect">Connect Account</a> ·
+  <a href="https://struggl.singandclap.com/docs">MCP Docs</a> ·
+  <a href="https://struggl.singandclap.com/compare/best-fitness-mcp-servers">Fitness MCP Comparison</a> ·
   <a href="docs/WHY_IT_WORKS.md">Why It Works</a> ·
   <a href="docs/INSTALL.md">Install Guide</a> ·
-  <a href="benchmarks/llm_fitness_math_traps.md">5 LLM Math Traps</a> ·
-  <a href="https://struggl.singandclap.com/v1/connector/docs">API Docs</a>
+  <a href="benchmarks/llm_fitness_math_traps.md">5 LLM Math Traps</a>
 </p>
 
 <p align="center">
@@ -32,8 +33,9 @@
 ## Why It Works
 
 - **LLMs coach; deterministic tools calculate:** Language models are great at planning and habit coaching, and unreliable at multi-step physiology arithmetic (forgetting athlete bodyweight on weighted pull-ups, defaulting to `220 - Age` heart-rate zones, or missing compound synergist fatigue).
-- **Peer-reviewed sports science:** Every calculator runs published exercise-physiology equations (Wathan 1RM, Zourdos RPE/RIR, Tanaka + Karvonen Heart Rate Reserve, Schoenfeld/Pelland hypertrophy landmarks, Riegel race scaling) instead of free-text estimation.
-- **Stateful coaching when you want it:** All 7 calculators work immediately with **zero login**. Connecting a STRUGGL account via OAuth 2.1 adds multi-week training history, 17-muscle weekly volume tracking, and workout logging/scheduling.
+- **Peer-reviewed sports science (1,104 mapped studies):** Every calculator runs published exercise-physiology equations (Wathan 1RM, Zourdos RPE/RIR, Tanaka + Karvonen Heart Rate Reserve, Schoenfeld/Pelland fractional 1.0x/0.5x hypertrophy landmarks, Williams EWMA ACWR, Robineau 6h interference spacing, and 200,000-finisher Hyrox compromised-running curves) instead of free-text estimation.
+- **Stateful workout tracking & coaching ledger:** All 7 calculators work immediately with **zero login and zero cost**. Connecting a STRUGGL account via OAuth 2.1 (14-day free trial, no card required; Coach plan €20/month or €204/year) adds longitudinal training history, 17-muscle weekly volume tracking, progression forecasting, and two-way workout logging/scheduling across Web, iOS, and Android.
+- **Honest scope:** Focused on deterministic strength, weighted calisthenics, running, Hyrox, and ATHX programming — not camera/video swing or shot biomechanics.
 
 Read more in **[`docs/WHY_IT_WORKS.md`](docs/WHY_IT_WORKS.md)** and **[`benchmarks/llm_fitness_math_traps.md`](benchmarks/llm_fitness_math_traps.md)**.
 
@@ -97,5 +99,5 @@ Full setup snippets for **Google Antigravity, OpenAI Codex, Cursor, Grok, Hermes
 
 - **Zero Secrets in Repository:** Declarative manifests, `SKILL.md` workflows, reference primitives, and a thin HTTP-to-stdio bridge (`python scripts/verify_public_bundle.py`).
 - **Scoped, Revocable Access:** OAuth 2.1 + PKCE (`read` and `write` scopes, with read-only connection supported) and SHA-256-hashed personal tokens revocable anytime at [struggl.singandclap.com/connect](https://struggl.singandclap.com/connect). Raw Apple HealthKit and Android Health Connect sensor records remain isolated and are never exposed through MCP.
-- **Legal &amp; Support:** [Privacy Policy](https://struggl.singandclap.com/privacy) · [Terms of Service](https://struggl.singandclap.com/terms) · [Connector Docs](https://struggl.singandclap.com/v1/connector/docs) · `taha@tbaziz.com`
+- **Legal, Store Apps &amp; Support:** [iOS App Store](https://apps.apple.com/app/struggl/id6811683541) · [Google Play](https://play.google.com/store/apps/details?id=com.singandclap.struggl) · [Privacy Policy](https://struggl.singandclap.com/privacy) · [Terms of Service](https://struggl.singandclap.com/terms) · [Connector Docs](https://struggl.singandclap.com/v1/connector/docs) · `taha@tbaziz.com`
 - **License:** Apache License 2.0 ([`LICENSE`](LICENSE), [`NOTICE`](NOTICE)) — covers all manifests, skills, documentation, reference primitives, and client code in this repository. Hosted services at `struggl.singandclap.com` are operated by Sing And Clap SASU.
